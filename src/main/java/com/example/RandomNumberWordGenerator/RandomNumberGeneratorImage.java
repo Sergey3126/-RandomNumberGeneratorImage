@@ -6,6 +6,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Random;
 import java.util.List;
 
@@ -40,7 +41,7 @@ public class RandomNumberGeneratorImage {
                 System.out.println("Directory created: " + directoryName);
             }
 
-            int numberOfImages = 40;
+            int numberOfImages = 20;
 
             for (int imageIndex = 0; imageIndex < numberOfImages; imageIndex++) {
 
@@ -57,10 +58,18 @@ public class RandomNumberGeneratorImage {
                 Random random = new Random();
                 List<TextRect> rects = new ArrayList<>(); // Keep track of text rectangles
 
-                int numberOfNumbers = 200; // Back to 200 numbers
+                int numberOfNumbers = 200;
+
+                // Create a list of numbers from 1 to 200
+                List<Integer> numbers = new ArrayList<>();
+                for (int i = 1; i <= 200; i++) {
+                    numbers.add(i);
+                }
+                // Shuffle the list
+                Collections.shuffle(numbers);
 
                 for (int i = 0; i < numberOfNumbers; i++) {
-                    int number = random.nextInt(numberOfNumbers) + 1;
+                    int number = numbers.get(i); // Get the number from the shuffled list
                     String text = String.valueOf(number);
 
                     //  Font size range
